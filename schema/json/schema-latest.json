@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "anchore.io/schema/syft/json/16.1.3/document",
+  "$id": "anchore.io/schema/syft/json/16.1.4/document",
   "$ref": "#/$defs/Document",
   "$defs": {
     "AlpmDbEntry": {
@@ -309,6 +309,49 @@
         "files"
       ],
       "description": "BitnamiSBOMEntry represents all captured data from Bitnami packages described in Bitnami' SPDX files."
+    },
+    "BunLockPackageDependencies": {
+      "properties": {
+        "dependencies": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "optionalDependencies": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "peerDependencies": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "bin": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "os": {
+          "type": "string"
+        },
+        "cpu": {
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "required": [
+        "dependencies",
+        "optionalDependencies",
+        "peerDependencies",
+        "bin",
+        "os",
+        "cpu"
+      ]
     },
     "CConanFileEntry": {
       "properties": {
@@ -1825,6 +1868,37 @@
       ],
       "description": "JavaPomProperties represents the fields of interest extracted from a Java archive's pom.properties file."
     },
+    "JavaScriptBunLockEntry": {
+      "properties": {
+        "identifier": {
+          "type": "string",
+          "description": "Identifier is the package identifier (name@version)"
+        },
+        "resolved": {
+          "type": "string",
+          "description": "Resolved is the resolved URL or empty string"
+        },
+        "dependencies": {
+          "additionalProperties": {
+            "$ref": "#/$defs/BunLockPackageDependencies"
+          },
+          "type": "object",
+          "description": "Dependencies contains package dependency information"
+        },
+        "integrity": {
+          "type": "string",
+          "description": "Integrity is Subresource Integrity hash for verification (SRI format)"
+        }
+      },
+      "type": "object",
+      "required": [
+        "identifier",
+        "resolved",
+        "dependencies",
+        "integrity"
+      ],
+      "description": "BunLockEntry represents a single entry in the \"packages\" section of a bun.lock file"
+    },
     "JavaVMRelease": {
       "properties": {
         "implementor": {
@@ -2656,6 +2730,9 @@
             },
             {
               "$ref": "#/$defs/JavaJvmInstallation"
+            },
+            {
+              "$ref": "#/$defs/JavaScriptBunLockEntry"
             },
             {
               "$ref": "#/$defs/JavascriptNpmPackage"
