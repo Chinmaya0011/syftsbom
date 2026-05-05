@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "anchore.io/schema/syft/json/16.1.3/document",
+  "$id": "anchore.io/schema/syft/json/16.1.4/document",
   "$ref": "#/$defs/Document",
   "$defs": {
     "AlpmDbEntry": {
@@ -2754,6 +2754,9 @@
               "$ref": "#/$defs/TerraformLockProviderEntry"
             },
             {
+              "$ref": "#/$defs/VscodeExtensionEntry"
+            },
+            {
               "$ref": "#/$defs/WordpressPluginEntry"
             }
           ]
@@ -4210,6 +4213,39 @@
         "hashes"
       ],
       "description": "TerraformLockProviderEntry represents a single provider entry in a Terraform dependency lock file (.terraform.lock.hcl)."
+    },
+    "VscodeExtensionEntry": {
+      "properties": {
+        "publisher": {
+          "type": "string",
+          "description": "Publisher is the marketplace publisher namespace, e.g. \"github\" in\n\"github.copilot-chat\"."
+        },
+        "publisherDisplayName": {
+          "type": "string",
+          "description": "PublisherDisplayName is the human-readable publisher name reported by\nthe marketplace at install time, e.g. \"GitHub\"."
+        },
+        "uuid": {
+          "type": "string",
+          "description": "UUID is the marketplace UUID assigned to the extension. May be empty\nfor extensions not installed from the marketplace (sideloaded VSIXs,\nbuiltin extensions packaged with VSCode)."
+        },
+        "isBuiltin": {
+          "type": "boolean",
+          "description": "IsBuiltin is true for extensions shipped with VSCode itself rather than\ninstalled by the user from the marketplace."
+        },
+        "isPreReleaseVersion": {
+          "type": "boolean",
+          "description": "IsPreReleaseVersion is true when the installed version is the\npublisher's prerelease channel."
+        },
+        "targetPlatform": {
+          "type": "string",
+          "description": "TargetPlatform is the marketplace target-platform tag (e.g.\n\"linux-x64\", \"darwin-arm64\", or \"undefined\" for cross-platform)."
+        }
+      },
+      "type": "object",
+      "required": [
+        "publisher"
+      ],
+      "description": "VscodeExtensionEntry describes a single Visual Studio Code extension as it appears in the user-extensions registry file (typically ~/.vscode/extensions/extensions.json on Linux/macOS or %USERPROFILE%\\.vscode\\extensions\\extensions.json on Windows)."
     },
     "WordpressPluginEntry": {
       "properties": {
